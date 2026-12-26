@@ -36,6 +36,10 @@ Android secara default mengunci izin Aksesibilitas untuk aplikasi yang di-instal
 2. Ketuk ikon **titik tiga (⋮)** di pojok kanan atas → pilih **Izinkan setelan terbatas (Allow restricted settings)**.
 3. Kembali ke **Aksesibilitas** dan aktifkan **AutoClick**.
 
+### Catatan Aplikasi Perbankan / Banking App Notice
+- **ID:** Sebagian aplikasi m-banking (misalnya SeaBank, Livin', dan sejenisnya) secara resmi memblokir pembukaan aplikasi jika mendeteksi APK dari luar Play Store yang memiliki izin `AccessibilityService`. Ini bukan virus atau bug, melainkan proteksi standar keamanan bank. Jika mengalami hal ini, matikan Aksesibilitas atau uninstall sementara AutoClick saat memakai m-banking, atau gunakan AutoClick di perangkat kedua.
+- **EN:** Some mobile banking apps intentionally refuse to open when a sideloaded app declaring `AccessibilityService` is installed as part of standard anti-tapjacking protection (not a bug or malware). Disable Accessibility, temporarily uninstall AutoClick while banking, or use a secondary device.
+
 ---
 
 ## Build & Rilis Otomatis (Developer)

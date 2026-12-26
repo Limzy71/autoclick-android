@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlayBarRoot"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_control_bar"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="@dimen/space_sm">
+
+    <ImageView
+        android:id="@+id/ivDragHandle"
+        android:layout_width="@dimen/touch_min"
+        android:layout_height="@dimen/touch_min"
+        android:contentDescription="@string/cd_drag_bar"
+        android:padding="12dp"
+        android:src="@drawable/ic_drag" />
+
+    <ImageButton
+        android:id="@+id/btnPlayPause"
+        android:layout_width="@dimen/touch_min"
+        android:layout_height="@dimen/touch_min"
+        android:layout_marginTop="@dimen/space_sm"
+        android:background="@drawable/bg_btn_start"
+        android:contentDescription="@string/cd_play"
+        android:padding="12dp"
+        android:src="@drawable/ic_play" />
+
+    <!-- Visible when >= 2 targets: toggle "1 Dulu" vs "Semua", and tap "2->N" mid-run once restock opens -->
+    <TextView
+        android:id="@+id/btnPhaseSwitch"
+        android:layout_width="@dimen/touch_min"
+        android:layout_height="@dimen/touch_min"
+        android:layout_marginTop="@dimen/space_sm"
+        android:background="@drawable/bg_btn_secondary"
+        android:contentDescription="@string/cd_phase_all"
+        android:fontFeatureSettings="tnum"
+        android:gravity="center"
+        android:lineSpacingMultiplier="0.95"
+        android:text="@string/phase_badge_all"
+        android:textColor="@color/text_primary"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/groupExtraControls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <View
+            android:id="@+id/viewBarDivider"
+            android:layout_width="32dp"
+            android:layout_height="1dp"
+            android:layout_marginVertical="@dimen/space_sm"
+            android:background="@color/border_subtle" />
+
+        <ImageButton
+            android:id="@+id/btnOverlayAdd"
+            android:layout_width="@dimen/touch_min"
+            android:layout_height="@dimen/touch_min"
+            android:background="@drawable/bg_btn_secondary"
+            android:contentDescription="@string/cd_add_target"
+            android:padding="12dp"
+            android:src="@drawable/ic_add" />
+
+        <ImageButton
+            android:id="@+id/btnOverlayRemove"
+            android:layout_width="@dimen/touch_min"
+            android:layout_height="@dimen/touch_min"
+            android:layout_marginTop="@dimen/space_sm"
+            android:background="@drawable/bg_btn_secondary"
+            android:contentDescription="@string/cd_remove_target"
+            android:padding="12dp"
+            android:src="@drawable/ic_remove" />
+
+        <TextView
+            android:id="@+id/tvOverlaySpeed"
+            android:layout_width="@dimen/touch_min"
+            android:layout_height="@dimen/touch_min"
+            android:layout_marginTop="@dimen/space_sm"
+            android:background="@drawable/bg_btn_secondary"
+            android:contentDescription="@string/cd_edit_speed"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center"
+            android:lineSpacingMultiplier="0.95"
+            android:text="25\nms"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnOverlayTemplates"
+            android:layout_width="@dimen/touch_min"
+            android:layout_height="@dimen/touch_min"
+            android:layout_marginTop="@dimen/space_sm"
+            android:background="@drawable/bg_btn_secondary"
+            android:contentDescription="@string/cd_switch_template"
+            android:padding="12dp"
+            android:src="@drawable/ic_templates" />
+
+        <ImageButton
+            android:id="@+id/btnOverlayClose"
+            android:layout_width="@dimen/touch_min"
+            android:layout_height="@dimen/touch_min"
+            android:layout_marginTop="@dimen/space_sm"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_close_overlay"
+            android:padding="12dp"
+            android:src="@drawable/ic_close" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnToggleCompact"
+        android:layout_width="@dimen/touch_min"
+        android:layout_height="@dimen/touch_min"
+        android:layout_marginTop="@dimen/space_sm"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/cd_minimize_bar"
+        android:padding="12dp"
+        android:src="@drawable/ic_chevron_up" />
+
+</LinearLayout>

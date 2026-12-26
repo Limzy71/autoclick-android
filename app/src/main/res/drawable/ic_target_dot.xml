@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="14dp"
+    android:height="14dp"
+    android:viewportWidth="14"
+    android:viewportHeight="14">
+    <!-- Subtle crosshair arms -->
+    <path
+        android:pathData="M7,0.5v2.5M7,11v2.5M0.5,7h2.5M11,7h2.5"
+        android:strokeColor="#CCFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.2" />
+    <!-- Dark halo + crisp white exact-click center dot -->
+    <path
+        android:fillColor="@color/target_halo"
+        android:pathData="M7,3.5a3.5,3.5 0 1,0 0,7a3.5,3.5 0 1,0 0,-7z" />
+    <path
+        android:fillColor="@color/target_text"
+        android:pathData="M7,4.5a2.5,2.5 0 1,0 0,5a2.5,2.5 0 1,0 0,-5z" />
+</vector>

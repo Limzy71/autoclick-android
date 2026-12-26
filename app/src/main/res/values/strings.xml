@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AutoClick</string>
+    <string name="app_subtitle">Ringan dan cepat untuk klik otomatis multi-titik.</string>
+    <string name="accessibility_service_desc">Menjalankan klik otomatis pada titik target yang dipilih dan berhenti saat tombol Volume Turun ditekan. Aplikasi ini tidak membaca isi layar.</string>
+
+    <!-- Menu pojok kanan atas & panduan -->
+    <string name="cd_top_menu">Menu tema dan panduan satuan</string>
+    <string name="menu_switch_light">Ganti ke Tema Terang</string>
+    <string name="menu_switch_dark">Ganti ke Tema Gelap</string>
+    <string name="menu_unit_guide">Panduan Satuan (ms, Detik, Menit)</string>
+    <string name="guide_dialog_title">Panduan Satuan Kecepatan</string>
+    <string name="guide_dialog_body">1. Milidetik (ms) — Sangat Cepat\n1.000 ms sama dengan 1 detik. Makin kecil angkanya, makin cepat klik berjalan.\n• 20-24 ms: Sangat cepat. Berisiko membuat perangkat panas atau klik terlewat.\n• 25-75 ms (Rekomendasi): Cepat dan stabil untuk war checkout di Shopee, TikTok, dan web.\n• 100-500 ms: Sedang hingga santai.\n\n2. Detik — Santai dan Bertahap\nAplikasi melakukan 1 klik setiap beberapa detik. Cocok untuk muat ulang halaman, antrean, atau tombol yang butuh jeda tunggu. Tidak cocok untuk war cepat.\n\n3. Menit — Berkala Jangka Panjang\nAplikasi melakukan 1 klik setiap beberapa menit (1 menit sama dengan 60 detik). Sangat hemat baterai untuk klik rutin jangka panjang.\n\n4. Durasi Sentuhan (20-500 ms)\nLama jari menekan layar tiap kali klik (bukan jeda pindah titik). Rekomendasi bawaan 40 ms (zona aman 30-50 ms) agar cepat sekaligus stabil terbaca berbagai aplikasi. Nilai 300-500 ms mendekati tekan tahan (long press).\n\n5. Arti Lingkaran Target di Overlay\n• Titik bidik putih di tengah lingkaran adalah lokasi klik yang tepat.\n• Lingkaran biru (tanpa label bawah): mengikuti jeda global.\n• Lingkaran kuning (dengan label, misal 35ms): memakai jeda khusus.\n• Lingkaran hijau: titik sedang aktif mengetuk.</string>
+    <string name="btn_close">Tutup</string>
+
+    <!-- Layanan Aksesibilitas -->
+    <string name="section_service">Layanan Aksesibilitas</string>
+    <string name="status_service_on">Aktif, siap menampilkan overlay.</string>
+    <string name="status_service_off">Belum aktif. Layanan ini diperlukan untuk menjalankan klik otomatis.</string>
+    <string name="btn_open_accessibility">Aktifkan Aksesibilitas</string>
+    <string name="android13_hint">Android 13 ke atas: Jika tombol aksesibilitas terkunci untuk berkas APK dari GitHub, buka Info Aplikasi, ketuk ikon titik tiga di pojok kanan atas, lalu pilih Izinkan setelan terbatas.</string>
+
+    <!-- Preset & Template Tersimpan -->
+    <string name="section_presets">Template &amp; Preset</string>
+    <string name="presets_hint">Jeda klik dan durasi sentuhan (40 ms) pada 3 template bawaan bersifat tetap, sedangkan jumlah titik dan batas berhenti tetap bisa diatur bebas.</string>
+    <string name="template_desc_ms">Template Cepat &amp; Aman (ms): Jeda tetap 25 ms (titik 2-3 bertahap 35 dan 30 ms) dengan durasi sentuhan 40 ms. Paling cocok untuk war checkout di Shopee, TikTok, dan web.</string>
+    <string name="template_desc_sec">Template Santai (Detik): Jeda tetap 2 detik (titik 2: 3 detik) dengan durasi sentuhan 40 ms. Cocok untuk muat ulang halaman, antrean, atau tombol yang butuh jeda tunggu.</string>
+    <string name="template_desc_min">Template Berkala (Menit): Jeda tetap 1 menit dengan durasi sentuhan 40 ms. Sangat hemat baterai dan cocok untuk klik rutin jangka panjang.</string>
+    <string name="template_locked_banner">Jeda antar klik dan durasi sentuhan (40 ms) terkunci pada template bawaan. Jumlah titik target dan batas berhenti otomatis tetap bisa diatur bebas, atau ketuk Buat Template untuk mengatur sendiri.</string>
+    <string name="toast_template_locked">Kecepatan template bawaan terkunci. Buat template sendiri jika ingin mengubah jeda klik.</string>
+    <string name="template_desc_custom">Template buatanmu \"%1$s\": Ketuk Edit Template (atau ketuk ulang tombolnya) untuk ubah nama dan setelan, atau ubah langsung di bawah (tersimpan otomatis).</string>
+    <string name="btn_create_template">Buat Template</string>
+    <string name="btn_create_template_count_fmt">Buat Template (%1$d/%2$d)</string>
+    <string name="btn_create_template_full">Maksimal %1$d Template Tercapai</string>
+    <string name="toast_template_limit_reached">Batas maksimal %1$d template buatan sudah tercapai. Hapus salah satu terlebih dahulu.</string>
+    <string name="btn_edit_preset">Edit Template</string>
+    <string name="btn_delete_preset">Hapus Template</string>
+    <string name="dialog_new_preset_title">Buat Template Sendiri</string>
+    <string name="dialog_edit_preset_title">Edit Template</string>
+    <string name="label_template_name">Nama Template</string>
+    <string name="dialog_new_preset_hint">Contoh: War 23ms (maks. 25 karakter)</string>
+    <string name="preset_name_counter_fmt">%1$d/%2$d karakter</string>
+    <string name="dialog_delete_preset_title">Hapus Template</string>
+    <string name="dialog_delete_preset_msg">Hapus template \"%1$s\" beserta seluruh posisi titiknya?</string>
+    <string name="toast_preset_saved">Template \"%1$s\" berhasil dibuat dan diaktifkan.</string>
+    <string name="toast_preset_updated">Template \"%1$s\" berhasil diperbarui.</string>
+    <string name="toast_preset_deleted">Template \"%1$s\" berhasil dihapus.</string>
+    <string name="toast_preset_name_empty">Nama template tidak boleh kosong.</string>
+
+    <!-- Pengaturan Klik & Satuan -->
+    <string name="section_config">Pengaturan Klik</string>
+    <string name="label_speed">Jeda Antar Klik</string>
+    <string name="unit_ms">ms</string>
+    <string name="unit_seconds">Detik</string>
+    <string name="unit_minutes">Menit</string>
+    <string name="speed_ms_fmt">%1$d ms</string>
+    <string name="speed_sec_fmt">%1$d detik</string>
+    <string name="speed_min_fmt">%1$d menit</string>
+    <string name="speed_rate_int_fmt">Sekitar %1$d klik per detik</string>
+    <string name="speed_rate_dec_fmt">Sekitar %1$.1f klik per detik</string>
+    <string name="speed_rate_every_sec_int_fmt">1 klik setiap %1$d detik</string>
+    <string name="speed_rate_every_sec_dec_fmt">1 klik setiap %1$.1f detik</string>
+    <string name="speed_rate_every_min_int_fmt">1 klik setiap %1$d menit</string>
+    <string name="speed_rate_every_min_dec_fmt">1 klik setiap %1$.1f menit</string>
+    <string name="hint_manual_ms">Masukkan angka</string>
+    <string name="btn_apply">Atur</string>
+    <string name="btn_reset_speed">Reset</string>
+    <string name="btn_follow_global">Ikuti Global</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_delete">Hapus</string>
+    <string name="error_invalid_ms">Masukkan angka yang valid antara 20 ms sampai 60 menit.</string>
+
+    <!-- Ringkasan konsekuensi sesuai satuan (EYD V / KBBI) -->
+    <string name="advice_extreme_fast">Peringatan kecepatan sangat tinggi (di bawah 25 ms). Klik berjalan sangat cepat, tetapi perangkat berisiko cepat panas, tersendat saat siaran langsung, atau sebagian klik gagal terbaca oleh layar.</string>
+    <string name="advice_optimal_ms">Mode Milidetik (ms) optimal untuk war cepat. Jeda 25-75 ms menjaga klik tetap sangat cepat sekaligus stabil di Shopee, TikTok, dan web.</string>
+    <string name="advice_moderate_ms">Mode Milidetik (ms) sedang (76-299 ms). Lebih ringan untuk perangkat, tetapi jeda klik mulai terasa lebih lambat saat dibutuhkan respons sangat cepat.</string>
+    <string name="advice_slow_ms">Peringatan jeda milidetik lambat (300-999 ms). Jeda kurang dari 1 detik, tetapi tetap terlalu lambat untuk war ketat. Cocok untuk klik santai.</string>
+    <string name="advice_seconds_mode">Mode Detik (1-59 detik): Aplikasi melakukan 1 klik setiap beberapa detik. Cocok untuk muat ulang halaman, antrean bertahap, atau tombol dengan jeda muat, bukan untuk war kecepatan tinggi.</string>
+    <string name="advice_minutes_mode">Mode Menit (1-60 menit): Aplikasi melakukan 1 klik setiap beberapa menit. Sangat hemat baterai dan cocok untuk klik rutin jangka panjang, bukan untuk checkout cepat.</string>
+
+    <string name="toast_warn_fast">Peringatan: Kecepatan sangat tinggi (%1$s). Perangkat berisiko cepat panas atau klik terlewat.</string>
+    <string name="toast_warn_slow_ms">Peringatan: Jeda %1$s terlalu lambat untuk war cepat.</string>
+    <string name="toast_info_seconds">Mode Detik (%1$s): cocok untuk jeda santai, bukan war cepat.</string>
+    <string name="toast_info_minutes">Mode Menit (%1$s): cocok untuk klik rutin jangka panjang.</string>
+
+    <!-- Durasi Sentuhan -->
+    <string name="label_tap_duration">Durasi Sentuhan</string>
+    <string name="tap_duration_hint_desc">Lama layar ditekan tiap kali klik (20-500 ms). Rekomendasi bawaan: 40 ms (zona aman 30-50 ms).</string>
+    <string name="hint_tap_duration">20-500 ms</string>
+    <string name="error_invalid_tap_duration">Masukkan durasi sentuhan yang valid antara 20 sampai 500 ms.</string>
+    <string name="advice_tap_brief">Durasi sentuhan sangat singkat (20-24 ms). Klik berjalan paling cepat, tetapi pada sebagian aplikasi atau layar sentuhan berisiko terlewat.</string>
+    <string name="advice_tap_recommended">Rekomendasi (25-60 ms): Cepat sekaligus stabil terbaca oleh layar sentuh dan berbagai aplikasi.</string>
+    <string name="advice_tap_firm">Durasi sentuhan sedang (61-299 ms). Tekanan terasa lebih mantap, tetapi jumlah klik per detik menjadi lebih rendah.</string>
+    <string name="advice_tap_long_press">Durasi sentuhan lama (300-500 ms). Mendekati atau memicu tekan tahan (long press) pada sebagian aplikasi Android.</string>
+    <string name="toast_tap_duration_reset">Durasi sentuhan dikembalikan ke rekomendasi 40 ms.</string>
+
+    <!-- Titik Target -->
+    <string name="label_target_count">Jumlah Titik Target</string>
+    <string name="target_count_fmt">%1$d titik</string>
+    <string name="target_delay_tip">Titik bidik putih di tengah lingkaran = lokasi klik tepat. Ring biru = ikut jeda global, ring kuning + angka (misal 35ms) = punya jeda khusus.</string>
+    <string name="btn_decrease_target">Kurangi jumlah titik</string>
+    <string name="btn_increase_target">Tambah jumlah titik</string>
+    <string name="btn_reset_positions">Reset Titik ke 1</string>
+
+    <!-- Batas Berhenti Otomatis -->
+    <string name="section_auto_stop">Batas Berhenti Otomatis</string>
+    <string name="stop_mode_manual">Tanpa Batas</string>
+    <string name="stop_mode_cycles">Jumlah Klik</string>
+    <string name="stop_mode_duration">Durasi</string>
+    <string name="hint_stop_cycles">Contoh: 100 kali klik</string>
+    <string name="hint_stop_duration">Contoh: 30 detik atau 5 menit</string>
+    <string name="error_invalid_stop_limit">Masukkan angka batas berhenti yang valid (minimal 1).</string>
+    <string name="stop_summary_manual">Berjalan terus sampai dihentikan secara manual.</string>
+    <string name="stop_summary_cycles">Berhenti otomatis setelah %1$d kali klik.</string>
+    <string name="stop_summary_duration_sec">Berhenti otomatis setelah %1$d detik.</string>
+    <string name="stop_summary_duration_min">Berhenti otomatis setelah %1$d menit.</string>
+
+    <!-- CTA & Emergency Stop -->
+    <string name="btn_show_overlay">Tampilkan Overlay</string>
+    <string name="btn_hide_overlay">Tutup Overlay</string>
+    <string name="emergency_stop_hint">Berhenti darurat: Tekan tombol Volume Turun atau matikan layar kapan saja untuk menghentikan klik seketika.</string>
+
+    <!-- Deskripsi aksesibilitas & judul popup overlay -->
+    <string name="cd_drag_bar">Geser panel kontrol</string>
+    <string name="cd_play">Mulai klik otomatis</string>
+    <string name="cd_pause">Hentikan klik otomatis</string>
+    <string name="cd_add_target">Tambah titik target</string>
+    <string name="cd_remove_target">Hapus titik target terakhir</string>
+    <string name="cd_edit_speed">Atur jeda klik</string>
+    <string name="cd_switch_template">Ganti template klik</string>
+    <string name="cd_close_overlay">Tutup overlay</string>
+    <string name="cd_minimize_bar">Kecilkan panel kontrol</string>
+    <string name="cd_expand_bar">Perluas panel kontrol</string>
+    <string name="cd_phase_all">Mode semua titik aktif</string>
+    <string name="cd_phase_only_first">Mode fokus titik 1 saja untuk menunggu restok</string>
+    <string name="cd_phase_next">Pindah klik ke titik 2 dan seterusnya</string>
+    <string name="phase_badge_all">Semua</string>
+    <string name="phase_badge_first">1\nDulu</string>
+    <string name="phase_badge_next">2→N</string>
+    <string name="toast_phase_only_first">Mode Fokus Titik 1 aktif: hanya titik 1 yang diklik saat mulai.</string>
+    <string name="toast_phase_all">Mode Semua Titik aktif: klik berurutan dari titik 1 sampai akhir.</string>
+    <string name="toast_phase_from_second">Pindah ke titik 2 dan seterusnya.</string>
+    <string name="cd_target_fmt">Titik target %1$d, seret untuk memindahkan atau ketuk untuk mengatur jeda</string>
+    <string name="cd_target_custom_fmt">Titik target %1$d dengan jeda khusus %2$s, seret untuk memindahkan atau ketuk untuk mengubah</string>
+    <string name="overlay_speed_title">Atur Jeda Klik Global</string>
+    <string name="overlay_target_delay_title">Jeda Khusus Titik %1$d</string>
+    <string name="overlay_template_title">Pilih Template</string>
+    <string name="overlay_template_subtitle">Ketuk template untuk langsung mengganti jeda, durasi sentuhan, dan jumlah titik.</string>
+    <string name="overlay_template_active_badge">Aktif</string>
+    <string name="overlay_template_summary_fmt">%1$s • Sentuhan %2$d ms • %3$d titik</string>
+    <string name="toast_template_switched">Template \"%1$s\" diaktifkan.</string>
+
+    <!-- Pesan Toast -->
+    <string name="toast_enable_accessibility">Aktifkan Layanan Aksesibilitas AutoClick terlebih dahulu.</string>
+    <string name="toast_positions_reset">Jumlah titik dikembalikan ke 1 dan posisi dipusatkan kembali.</string>
+    <string name="toast_speed_reset">Jeda klik dikembalikan ke bawaan 25 ms.</string>
+    <string name="toast_target_delay_global">Titik %1$d kembali mengikuti jeda global.</string>
+    <string name="toast_emergency_stopped">AutoClick dihentikan melalui tombol darurat.</string>
+    <string name="toast_auto_stopped">AutoClick berhenti otomatis sesuai batas yang diatur.</string>
+</resources>

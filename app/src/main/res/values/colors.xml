@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- UI/UX Pro Max: Light Theme verified >= 4.5:1 contrast -->
+    <color name="bg_screen">#F8FAFC</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="bg_overlay">#F2FFFFFF</color>
+    <color name="bg_primary_btn">#F1F5F9</color>
+    <color name="bg_input">#F8FAFC</color>
+    <color name="border_subtle">#CBD5E1</color>
+
+    <color name="accent_start">#15803D</color>
+    <color name="accent_start_pressed">#166534</color>
+    <color name="on_accent_start">#FFFFFF</color>
+
+    <color name="danger_stop">#DC2626</color>
+    <color name="danger_stop_pressed">#B91C1C</color>
+    <color name="on_danger_stop">#FFFFFF</color>
+    <color name="status_inactive">#B91C1C</color>
+
+    <color name="status_warning">#92400E</color>
+    <color name="bg_warning_tint">#FEF3C7</color>
+    <color name="status_info">#0369A1</color>
+    <color name="bg_info_tint">#E0F2FE</color>
+    <color name="bg_chip_selected">#DCFCE7</color>
+    <color name="bg_scrim">#88000000</color>
+
+    <color name="target_ring">#0284C7</color>
+    <color name="target_ring_custom">#F59E0B</color>
+    <color name="target_fill">#B30F172A</color>
+    <color name="target_active_fill">#A615803D</color>
+    <color name="target_pulse_fill">#40FFFFFF</color>
+    <color name="target_text">#FFFFFF</color>
+    <color name="target_custom_text">#FDE047</color>
+    <color name="target_halo">#0F172A</color>
+
+    <color name="text_primary">#0F172A</color>
+    <color name="text_muted">#475569</color>
+</resources>

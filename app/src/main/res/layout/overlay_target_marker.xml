@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Root stays untransformed so getLocationOnScreen() never drifts during tap pulse animations -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/targetMarkerRoot"
+    android:layout_width="@dimen/target_size"
+    android:layout_height="@dimen/target_size">
+
+    <FrameLayout
+        android:id="@+id/targetMarkerBody"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_target_marker">
+
+        <!-- Expanding inner ripple shown briefly on each tap -->
+        <View
+            android:id="@+id/viewTargetPulse"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="0"
+            android:background="@drawable/bg_target_pulse"
+            android:importantForAccessibility="no" />
+
+        <!-- Target number clearly above the center aim dot -->
+        <TextView
+            android:id="@+id/tvTargetNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="5dp"
+            android:fontFeatureSettings="tnum"
+            android:includeFontPadding="false"
+            android:shadowColor="@color/target_halo"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:textColor="@color/target_text"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <!-- Exact click pixel coordinate: dead center (width/2, height/2) -->
+        <ImageView
+            android:id="@+id/ivTargetDot"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_target_dot" />
+
+        <!-- Shown ONLY when this target has a custom delay (e.g. 35ms / 2dtk) -->
+        <TextView
+            android:id="@+id/tvTargetDelay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="6dp"
+            android:fontFeatureSettings="tnum"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:shadowColor="@color/target_halo"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:textColor="@color/target_custom_text"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+</FrameLayout>

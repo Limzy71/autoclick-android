@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 4/8dp spacing rhythm + Android 48dp minimum touch targets -->
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">16dp</dimen>
+    <dimen name="touch_min">48dp</dimen>
+    <dimen name="target_size">60dp</dimen>
+    <dimen name="radius_card">16dp</dimen>
+    <dimen name="radius_btn">12dp</dimen>
+</resources>

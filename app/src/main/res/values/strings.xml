@@ -143,7 +143,7 @@
     <string name="toast_phase_from_second">Pindah ke titik 2 dan seterusnya.</string>
     <string name="cd_target_fmt">Titik target %1$d, seret untuk memindahkan atau ketuk untuk mengatur jeda</string>
     <string name="cd_target_custom_fmt">Titik target %1$d dengan jeda khusus %2$s, seret untuk memindahkan atau ketuk untuk mengubah</string>
-    <string name="overlay_speed_title">Atur Jeda Klik Global</string>
+    <string name="overlay_speed_title">Atur Jeda &amp; Durasi Klik</string>
     <string name="overlay_target_delay_title">Jeda Khusus Titik %1$d</string>
     <string name="overlay_template_title">Pilih Template</string>
     <string name="overlay_template_subtitle">Ketuk template untuk langsung mengganti jeda, durasi sentuhan, dan jumlah titik.</string>

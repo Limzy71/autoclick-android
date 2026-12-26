@@ -9,6 +9,7 @@ import android.graphics.Rect
 import android.graphics.Typeface
 import android.os.Build
 import android.text.TextUtils
+import android.util.TypedValue
 import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.KeyEvent
@@ -30,6 +31,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.widget.TextViewCompat
 import androidx.core.widget.doAfterTextChanged
 import kotlin.math.abs
 
@@ -428,7 +430,17 @@ class OverlayController(
         val tvSpeed = bar.findViewById<TextView>(R.id.tvOverlaySpeed)
         tvSpeed.text = themedContext.formatCompactBadge(prefs.intervalMs)
         tvSpeed.setOnClickListener {
-            if (!isRunning && !prefs.isActiveBuiltIn()) showSpeedEditor(targetIndex = null)
+            if (isRunning) return@setOnClickListener
+            if (prefs.isActiveBuiltIn()) {
+                activeToast?.cancel()
+                activeToast = Toast.makeText(
+                    themedContext,
+                    R.string.toast_template_locked,
+                    Toast.LENGTH_SHORT
+                ).also { it.show() }
+            } else {
+                showSpeedEditor(targetIndex = null)
+            }
         }
 
         bar.findViewById<ImageButton>(R.id.btnOverlayTemplates).setOnClickListener {
@@ -477,6 +489,11 @@ class OverlayController(
         val btnResetOrGlobal = card.findViewById<Button>(R.id.btnOverlayResetSpeed)
         val tvError = card.findViewById<TextView>(R.id.tvOverlaySpeedError)
         val tvAdvice = card.findViewById<TextView>(R.id.tvOverlaySpeedAdvice)
+        val groupTapDuration = card.findViewById<View>(R.id.groupOverlayTapDuration)
+        val tvTapValue = card.findViewById<TextView>(R.id.tvOverlayTapDurationValue)
+        val etTapDuration = card.findViewById<EditText>(R.id.etOverlayTapDurationMs)
+        val btnResetTap = card.findViewById<Button>(R.id.btnOverlayResetTapDuration)
+        val tvTapError = card.findViewById<TextView>(R.id.tvOverlayTapDurationError)
 
         val unitButtons = listOf(
             card.findViewById<Button>(R.id.btnOvUnitMs) to TimeUnitOption.MS,
@@ -493,17 +510,36 @@ class OverlayController(
             card.findViewById<Button>(R.id.btnOvPreset300),
             card.findViewById<Button>(R.id.btnOvPreset500)
         )
+        val tapChips = listOf(
+            card.findViewById<Button>(R.id.btnOvTap20) to ClickRunner.TAP_DURATION_PRESETS_MS[0],
+            card.findViewById<Button>(R.id.btnOvTap40) to ClickRunner.TAP_DURATION_PRESETS_MS[1],
+            card.findViewById<Button>(R.id.btnOvTap60) to ClickRunner.TAP_DURATION_PRESETS_MS[2],
+            card.findViewById<Button>(R.id.btnOvTap100) to ClickRunner.TAP_DURATION_PRESETS_MS[3]
+        )
+        tapChips.forEach { (btn, _) ->
+            TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+                btn,
+                10,
+                12,
+                1,
+                TypedValue.COMPLEX_UNIT_SP
+            )
+        }
 
+        val editingGlobal = targetIndex == null
         if (targetIndex != null) {
             tvTitle.text = themedContext.getString(R.string.overlay_target_delay_title, targetIndex + 1)
             btnResetOrGlobal.setText(R.string.btn_follow_global)
+            groupTapDuration.visibility = View.GONE
         } else {
             tvTitle.setText(R.string.overlay_speed_title)
             btnResetOrGlobal.setText(R.string.btn_reset_speed)
+            groupTapDuration.visibility = View.VISIBLE
         }
 
         val initialMs = targetEntry?.customDelayMs ?: prefs.intervalMs
         var currentUnit = ClickRunner.preferredUnitAndValue(initialMs).second
+        var currentTapMs = prefs.tapDurationMs
         var lastNotifiedMs: Long? = null
         var updatingInput = false
 
@@ -530,7 +566,7 @@ class OverlayController(
 
         fun previewMs(ms: Long) {
             tvError.visibility = View.GONE
-            tvRate.text = themedContext.formatSpeedRate(ms, prefs.tapDurationMs)
+            tvRate.text = themedContext.formatSpeedRate(ms, currentTapMs)
             tvAdvice.bindSpeedAdvice(ms)
             unitButtons.highlightOption(currentUnit)
             renderUnitPresets(ms)
@@ -549,6 +585,27 @@ class OverlayController(
             }
         }
 
+        fun setTapDurationInput(ms: Long, updateEditText: Boolean = true) {
+            currentTapMs = ClickRunner.clampTapDuration(ms)
+            tvTapError.visibility = View.GONE
+            tvTapValue.text = themedContext.getString(R.string.speed_ms_fmt, currentTapMs)
+            tapChips.highlightOption(currentTapMs)
+            if (updateEditText) {
+                updatingInput = true
+                try {
+                    val shown = currentTapMs.toString()
+                    etTapDuration.setText(shown)
+                    etTapDuration.setSelection(shown.length)
+                } finally {
+                    updatingInput = false
+                }
+            }
+            val parsedSpeed = ClickRunner.parseManualInterval(etSpeed.text.toString(), currentUnit)
+            if (parsedSpeed != null) {
+                tvRate.text = themedContext.formatSpeedRate(parsedSpeed, currentTapMs)
+            }
+        }
+
         fun commitAndClose() {
             val parsed = ClickRunner.parseManualInterval(etSpeed.text.toString(), currentUnit)
             if (parsed == null) {
@@ -560,7 +617,13 @@ class OverlayController(
                 updateTargetLabel(targetEntry, targetIndex + 1)
                 persistTargetCenters(changedDelay = true)
             } else {
+                val parsedTap = ClickRunner.parseTapDuration(etTapDuration.text.toString())
+                if (parsedTap == null) {
+                    tvTapError.visibility = View.VISIBLE
+                    return
+                }
                 prefs.intervalMs = parsed
+                prefs.tapDurationMs = parsedTap
                 refreshSpeedBadge()
             }
             onConfigChanged()
@@ -569,6 +632,36 @@ class OverlayController(
         }
 
         setInputForMs(initialMs, currentUnit)
+        if (editingGlobal) setTapDurationInput(prefs.tapDurationMs)
+
+        etTapDuration.doAfterTextChanged { editable ->
+            if (updatingInput || !editingGlobal) return@doAfterTextChanged
+            val raw = editable?.toString().orEmpty()
+            val parsed = ClickRunner.parseTapDuration(raw)
+            if (parsed != null) {
+                setTapDurationInput(parsed, updateEditText = false)
+            } else {
+                tvTapError.visibility = if (raw.isBlank()) View.GONE else View.VISIBLE
+                tapChips.highlightOption(-1L)
+            }
+        }
+
+        etTapDuration.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                commitAndClose()
+                true
+            } else {
+                false
+            }
+        }
+
+        btnResetTap.setOnClickListener {
+            setTapDurationInput(ClickRunner.DEFAULT_TAP_DURATION_MS)
+        }
+
+        tapChips.forEach { (btn, tapMs) ->
+            btn.setOnClickListener { setTapDurationInput(tapMs) }
+        }
 
         unitButtons.forEach { (btn, unit) ->
             btn.setOnClickListener {
@@ -984,7 +1077,9 @@ class OverlayController(
             bar.findViewById(R.id.btnOverlayRemove),
             !isRunning && targetEntries.size > ClickRunner.MIN_TARGETS
         )
-        setButtonEnabled(bar.findViewById(R.id.tvOverlaySpeed), speedEditable)
+        val tvSpeed = bar.findViewById<View>(R.id.tvOverlaySpeed)
+        tvSpeed.isEnabled = !isRunning
+        tvSpeed.alpha = if (speedEditable) 1f else 0.45f
         setButtonEnabled(bar.findViewById(R.id.btnOverlayTemplates), !isRunning)
 
         val btnPhase = bar.findViewById<TextView>(R.id.btnPhaseSwitch)

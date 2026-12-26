@@ -4,6 +4,9 @@
 
 **English:** Lightweight (`< 1 MB`), ad-free, open-source native Android auto-clicker written in Kotlin with configurable click intervals, touch duration, multi-target support (`1–10` targets), and instant in-overlay template switching.
 
+### Unduh APK / Download APK
+➡️ **[Download AutoClick APK Terbaru (GitHub Releases)](https://github.com/Limzy71/autoclick-android/releases/latest)**
+
 ---
 
 ## Fitur Utama / Key Features

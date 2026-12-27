@@ -22,7 +22,7 @@
 
     <!-- Preset & Template Tersimpan -->
     <string name="section_presets">Template &amp; Preset</string>
-    <string name="presets_hint">Jeda klik dan durasi sentuhan (40 ms) pada 3 template bawaan bersifat tetap, sedangkan jumlah titik dan batas berhenti tetap bisa diatur bebas.</string>
+    <string name="presets_hint">Setiap template otomatis menyimpan posisi tata letak titik dan mode 1 Dulu/Semua. Jeda dan durasi (40 ms) pada 3 template bawaan tetap, sisanya bebas diatur.</string>
     <string name="template_desc_ms">Template Cepat &amp; Aman (ms): Jeda tetap 25 ms (titik 2-3 bertahap 35 dan 30 ms) dengan durasi sentuhan 40 ms. Paling cocok untuk war checkout di Shopee, TikTok, dan web.</string>
     <string name="template_desc_sec">Template Santai (Detik): Jeda tetap 2 detik (titik 2: 3 detik) dengan durasi sentuhan 40 ms. Cocok untuk muat ulang halaman, antrean, atau tombol yang butuh jeda tunggu.</string>
     <string name="template_desc_min">Template Berkala (Menit): Jeda tetap 1 menit dengan durasi sentuhan 40 ms. Sangat hemat baterai dan cocok untuk klik rutin jangka panjang.</string>
@@ -145,10 +145,16 @@
     <string name="cd_target_custom_fmt">Titik target %1$d dengan jeda khusus %2$s, seret untuk memindahkan atau ketuk untuk mengubah</string>
     <string name="overlay_speed_title">Atur Jeda &amp; Durasi Klik</string>
     <string name="overlay_target_delay_title">Jeda Khusus Titik %1$d</string>
-    <string name="overlay_template_title">Pilih Template</string>
-    <string name="overlay_template_subtitle">Ketuk template untuk langsung mengganti jeda, durasi sentuhan, dan jumlah titik.</string>
+    <string name="overlay_template_title">Pilih &amp; Simpan Tata Letak</string>
+    <string name="overlay_template_subtitle">Ketuk template untuk pindah tata letak &amp; setelan. Posisi titik dan mode 1 Dulu tersimpan otomatis di tiap template.</string>
     <string name="overlay_template_active_badge">Aktif</string>
     <string name="overlay_template_summary_fmt">%1$s • Sentuhan %2$d ms • %3$d titik</string>
+    <string name="overlay_template_summary_only_first_fmt">%1$s • 1 Dulu</string>
+    <string name="btn_save_current_layout">Simpan Tata Letak Ini</string>
+    <string name="btn_save_current_layout_count_fmt">Simpan Tata Letak Ini (%1$d/%2$d)</string>
+    <string name="label_layout_preset_name">Nama Preset Tata Letak Baru</string>
+    <string name="hint_layout_preset_name">Contoh: War TikTok 4 Titik</string>
+    <string name="toast_layout_saved">Tata letak \"%1$s\" berhasil disimpan dan diaktifkan.</string>
     <string name="toast_template_switched">Template \"%1$s\" diaktifkan.</string>
 
     <!-- Pesan Toast -->

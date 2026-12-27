@@ -309,6 +309,32 @@ class ClickRunnerTest {
     }
 
     @Test
+    fun buildNewCustomTemplate_preservesLayoutDelaysAndOnlyFirstModeWhenSavingOverlayLayout() {
+        val source = ClickRunner.templateFastMs()
+        val liveLayout = listOf(
+            ClickPoint(720, 1980, delayMs = null),
+            ClickPoint(920, 960, delayMs = 80L),
+            ClickPoint(920, 1540, delayMs = 80L),
+            ClickPoint(540, 1890, delayMs = 1_500L)
+        )
+        val saved = ClickRunner.buildNewCustomTemplate(
+            id = "layout_1",
+            name = "War TikTok 4 Titik",
+            intervalMs = source.intervalMs,
+            tapDurationMs = source.tapDurationMs,
+            targetCount = liveLayout.size,
+            source = source,
+            pointsOverride = liveLayout,
+            preserveCustomDelays = true,
+            startWithOnlyFirst = true
+        )
+        assertEquals("War TikTok 4 Titik", saved.name)
+        assertEquals(4, saved.targetCount)
+        assertTrue(saved.startWithOnlyFirst)
+        assertEquals(liveLayout, saved.points)
+    }
+
+    @Test
     fun enforceBuiltInLocks_keepsSpeedAndTapDurationLockedWhileAllowingCountAndStop() {
         val mutated = ClickRunner.templateFastMs().copy(
             intervalMs = 140L,
@@ -320,12 +346,14 @@ class ClickRunnerTest {
                 ClickPoint(30, 30, delayMs = 77L),
                 ClickPoint(40, 40, delayMs = 66L)
             ),
-            stopCondition = StopCondition(StopMode.CYCLES, 50L)
+            stopCondition = StopCondition(StopMode.CYCLES, 50L),
+            startWithOnlyFirst = true
         )
         val locked = ClickRunner.enforceBuiltInLocks(mutated)
         assertEquals(25L, locked.intervalMs)
         assertEquals(40L, locked.tapDurationMs)
         assertEquals(5, locked.targetCount)
+        assertTrue(locked.startWithOnlyFirst)
         assertEquals(StopCondition(StopMode.CYCLES, 50L), locked.stopCondition)
         assertEquals(listOf(null, 35L, 30L, null), locked.points.map { it.delayMs })
     }

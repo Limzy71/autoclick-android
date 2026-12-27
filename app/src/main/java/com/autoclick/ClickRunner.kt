@@ -37,7 +37,8 @@ data class ClickProfile(
     val targetCount: Int = ClickRunner.MIN_TARGETS,
     val points: List<ClickPoint> = emptyList(),
     val stopCondition: StopCondition = StopCondition(),
-    val tapDurationMs: Long = ClickRunner.DEFAULT_TAP_DURATION_MS
+    val tapDurationMs: Long = ClickRunner.DEFAULT_TAP_DURATION_MS,
+    val startWithOnlyFirst: Boolean = false
 )
 
 enum class TapDurationTier {
@@ -224,26 +225,35 @@ class ClickRunner(
             )
         }
 
-        /** Builds a new custom template without inheriting per-target custom delays from another template. */
+        /** Builds a new custom template; strips per-target delays unless saving an explicit overlay layout. */
         fun buildNewCustomTemplate(
             id: String,
             name: String,
             intervalMs: Long,
             tapDurationMs: Long,
             targetCount: Int,
-            source: ClickProfile
+            source: ClickProfile,
+            pointsOverride: List<ClickPoint>? = null,
+            preserveCustomDelays: Boolean = false,
+            startWithOnlyFirst: Boolean = source.startWithOnlyFirst
         ): ClickProfile {
             val cleanName = sanitizePresetName(name).ifEmpty { "Template Saya" }
             val clampedCount = clampTargetCount(targetCount)
-            val inheritedPositions = source.points.take(clampedCount).map { it.copy(delayMs = null) }
+            val basePoints = (pointsOverride ?: source.points).take(clampedCount)
+            val finalPoints = if (preserveCustomDelays) {
+                basePoints.map { pt -> pt.copy(delayMs = pt.delayMs?.let(::clampInterval)) }
+            } else {
+                basePoints.map { it.copy(delayMs = null) }
+            }
             return ClickProfile(
                 id = id,
                 name = cleanName,
                 intervalMs = clampInterval(intervalMs),
                 targetCount = clampedCount,
-                points = inheritedPositions,
+                points = finalPoints,
                 stopCondition = source.stopCondition,
-                tapDurationMs = clampTapDuration(tapDurationMs)
+                tapDurationMs = clampTapDuration(tapDurationMs),
+                startWithOnlyFirst = startWithOnlyFirst
             )
         }
 

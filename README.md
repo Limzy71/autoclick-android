@@ -15,11 +15,11 @@
   - **Cepat & Aman (ms):** jeda tetap `25 ms` (titik 2–3 bertahap `35` & `30 ms`), durasi sentuhan `40 ms`, batas `5 menit`.
   - **Santai (Detik):** jeda tetap `2 detik` (titik 2: `3 detik`), durasi sentuhan `40 ms`, batas `5 menit`.
   - **Berkala (Menit):** jeda tetap `1 menit`, durasi sentuhan `40 ms`, berhenti manual.
-  - **Buat, Edit, & Hapus Template Sendiri:** atur bebas nama (maks. 25 karakter), jeda (`20 ms`–`60 menit`), durasi sentuhan (`20–500 ms`), dan jumlah titik (`1–10`), plus **ganti template langsung dari panel overlay**.
+  - **Buat, Edit, & Hapus Template Sendiri:** atur bebas nama (maks. 25 karakter), jeda (`20 ms`–`60 menit`), durasi sentuhan (`20–500 ms`), dan jumlah titik (`1–10`), plus **simpan tata letak titik & ganti template langsung dari panel overlay**.
 - **Multi-Titik Presisi (`1–10` Target) & Animasi Denyut GPU:**
   - Titik bidik putih di tengah lingkaran menunjukkan pixel klik yang tepat.
   - Lingkaran biru = mengikuti jeda global, lingkaran kuning + label angka (mis. `35ms`) = jeda khusus per titik, lingkaran hijau + efek denyut = sedang aktif mengetuk.
-- **Mode 2 Fase (`Semua` vs `1 Dulu` → `2→N`):** Tahan klik hanya di titik `1` sambil menunggu tombol/popup muncul, lalu sentuh `2→N` sekali untuk langsung berpindah ke titik `2` sampai `N` tanpa risiko salah pencet.
+- **Mode 2 Fase (`Semua` vs `1 Dulu` → `2→N`):** Tahan klik hanya di titik `1` sambil menunggu tombol/popup muncul, lalu sentuh `2→N` sekali untuk langsung berpindah ke titik `2` sampai `N` tanpa risiko salah pencet (pilihan `1 Dulu`/`Semua` tersimpan otomatis per template).
 - **Batas Berhenti Otomatis & Emergency Stop:** Berhenti otomatis berdasarkan jumlah klik atau durasi, serta berhenti darurat instan lewat tombol **Pause**, tombol fisik **Volume Turun**, atau mematikan layar.
 - **Tema Gelap OLED / Tema Terang & Privasi Terjaga:** Dilengkapi panduan satuan di menu pojok kanan atas (`⋮`), `canRetrieveWindowContent="false"`, dan `allowBackup="false"`.
 

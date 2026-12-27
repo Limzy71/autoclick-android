@@ -8,6 +8,7 @@ import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.graphics.Typeface
 import android.os.Build
+import android.text.InputFilter
 import android.text.TextUtils
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
@@ -87,6 +88,7 @@ class OverlayController(
         controlBarParams = barParams
 
         bindControlBar(bar, barParams)
+        startWithOnlyFirst = prefs.startWithOnlyFirst
         syncTargetCount(prefs.targetCount, useSavedPoints = true)
         setRunning(false)
     }
@@ -269,6 +271,12 @@ class OverlayController(
     fun reloadActiveProfile() {
         if (!isVisible) return
         hideSpeedEditor()
+        startWithOnlyFirst = prefs.startWithOnlyFirst
+        activeRunPhase = if (startWithOnlyFirst && prefs.targetCount >= 2) {
+            RunPhase.ONLY_FIRST
+        } else {
+            RunPhase.ALL
+        }
         refreshSpeedBadge()
         syncTargetCount(prefs.targetCount, useSavedPoints = true)
     }
@@ -818,12 +826,17 @@ class OverlayController(
             )
 
             val tvSummary = TextView(themedContext).apply {
-                text = themedContext.getString(
+                val baseSummary = themedContext.getString(
                     R.string.overlay_template_summary_fmt,
                     themedContext.formatIntervalLabel(profile.intervalMs),
                     profile.tapDurationMs,
                     profile.targetCount
                 )
+                text = if (profile.targetCount >= 2 && profile.startWithOnlyFirst) {
+                    themedContext.getString(R.string.overlay_template_summary_only_first_fmt, baseSummary)
+                } else {
+                    baseSummary
+                }
                 textSize = 12f
                 fontFeatureSettings = "tnum"
                 setTextColor(ContextCompat.getColor(themedContext, R.color.text_muted))
@@ -854,6 +867,102 @@ class OverlayController(
                 if (idx > 0) topMargin = gap
             }
             listContainer.addView(item, itemLp)
+        }
+
+        val groupSaveLayout = card.findViewById<View>(R.id.groupOverlaySaveLayout)
+        val etLayoutName = card.findViewById<EditText>(R.id.etOverlayLayoutName)
+        val tvLayoutCounter = card.findViewById<TextView>(R.id.tvOverlayLayoutCounter)
+        val tvLayoutError = card.findViewById<TextView>(R.id.tvOverlayLayoutError)
+        val btnSaveLayout = card.findViewById<Button>(R.id.btnOverlaySaveLayout)
+        val btnLayoutCancel = card.findViewById<Button>(R.id.btnOverlayLayoutCancel)
+        val btnLayoutConfirm = card.findViewById<Button>(R.id.btnOverlayLayoutConfirm)
+
+        val maxLen = ClickRunner.MAX_PRESET_NAME_LEN
+        etLayoutName.filters = arrayOf(InputFilter.LengthFilter(maxLen))
+        tvLayoutCounter.text = themedContext.getString(R.string.preset_name_counter_fmt, 0, maxLen)
+        etLayoutName.doAfterTextChanged { text ->
+            tvLayoutCounter.text = themedContext.getString(R.string.preset_name_counter_fmt, text?.length ?: 0, maxLen)
+            tvLayoutError.visibility = View.GONE
+        }
+
+        val customCount = prefs.customTemplateCount()
+        val canSaveNew = customCount < ClickRunner.MAX_CUSTOM_TEMPLATES
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+            btnSaveLayout,
+            11,
+            14,
+            1,
+            TypedValue.COMPLEX_UNIT_SP
+        )
+        btnSaveLayout.isEnabled = canSaveNew
+        btnSaveLayout.alpha = if (canSaveNew) 1f else 0.45f
+        btnSaveLayout.text = if (canSaveNew) {
+            themedContext.getString(R.string.btn_save_current_layout_count_fmt, customCount, ClickRunner.MAX_CUSTOM_TEMPLATES)
+        } else {
+            themedContext.getString(R.string.btn_create_template_full, ClickRunner.MAX_CUSTOM_TEMPLATES)
+        }
+
+        fun commitSaveLayout() {
+            val cleanName = ClickRunner.sanitizePresetName(etLayoutName.text.toString())
+            if (cleanName.isEmpty()) {
+                tvLayoutError.setText(R.string.toast_preset_name_empty)
+                tvLayoutError.visibility = View.VISIBLE
+                return
+            }
+            val half = targetSizePx / 2
+            val currentLayoutPoints = targetEntries.map { entry ->
+                ClickPoint(entry.params.x + half, entry.params.y + half, entry.customDelayMs)
+            }
+            val created = prefs.saveCurrentLayoutAsTemplate(
+                name = cleanName,
+                points = currentLayoutPoints,
+                startWithOnlyFirst = startWithOnlyFirst
+            )
+            if (created == null) {
+                tvLayoutError.text = themedContext.getString(
+                    R.string.toast_template_limit_reached,
+                    ClickRunner.MAX_CUSTOM_TEMPLATES
+                )
+                tvLayoutError.visibility = View.VISIBLE
+                return
+            }
+            hideSpeedEditor()
+            reloadActiveProfile()
+            onConfigChanged()
+            activeToast?.cancel()
+            activeToast = Toast.makeText(
+                themedContext,
+                themedContext.getString(R.string.toast_layout_saved, created.name),
+                Toast.LENGTH_SHORT
+            ).also { it.show() }
+        }
+
+        btnSaveLayout.setOnClickListener {
+            if (!canSaveNew) return@setOnClickListener
+            groupSaveLayout.visibility = View.VISIBLE
+            btnSaveLayout.visibility = View.GONE
+            etLayoutName.post {
+                etLayoutName.requestFocus()
+                inputMethodManager.showSoftInput(etLayoutName, InputMethodManager.SHOW_IMPLICIT)
+            }
+        }
+
+        btnLayoutCancel.setOnClickListener {
+            runCatching { inputMethodManager.hideSoftInputFromWindow(etLayoutName.windowToken, 0) }
+            etLayoutName.setText("")
+            tvLayoutError.visibility = View.GONE
+            groupSaveLayout.visibility = View.GONE
+            btnSaveLayout.visibility = View.VISIBLE
+        }
+
+        btnLayoutConfirm.setOnClickListener { commitSaveLayout() }
+        etLayoutName.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                commitSaveLayout()
+                true
+            } else {
+                false
+            }
         }
 
         card.findViewById<Button>(R.id.btnOverlayTemplateClose).setOnClickListener {
@@ -1055,6 +1164,7 @@ class OverlayController(
             }
         } else {
             startWithOnlyFirst = !startWithOnlyFirst
+            prefs.startWithOnlyFirst = startWithOnlyFirst
             activeRunPhase = if (startWithOnlyFirst) RunPhase.ONLY_FIRST else RunPhase.ALL
             updateControlBarActionStates()
             activeToast?.cancel()

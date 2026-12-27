@@ -42,6 +42,10 @@ class Prefs(context: Context) {
             updateActive { it.copy(tapDurationMs = ClickRunner.clampTapDuration(value)) }
         }
 
+    var startWithOnlyFirst: Boolean
+        get() = activeProfile().startWithOnlyFirst
+        set(value) = updateActive { it.copy(startWithOnlyFirst = value) }
+
     fun loadPoints(): List<ClickPoint> = activeProfile().points
 
     /**
@@ -135,6 +139,33 @@ class Prefs(context: Context) {
             source = activeProfile()
         )
         // Newest user template always goes at the very front.
+        saveCustomPresets(listOf(created) + existing)
+        saveWorking(created)
+        return created
+    }
+
+    /** Saves the current overlay dot layout, per-target delays, and 1-Dulu mode as a new custom template. */
+    fun saveCurrentLayoutAsTemplate(
+        name: String,
+        points: List<ClickPoint>,
+        startWithOnlyFirst: Boolean
+    ): ClickProfile? {
+        val existing = loadCustomPresets()
+        if (existing.size >= ClickRunner.MAX_CUSTOM_TEMPLATES) return null
+
+        val current = activeProfile()
+        val count = ClickRunner.clampTargetCount(points.size.coerceAtLeast(current.targetCount))
+        val created = ClickRunner.buildNewCustomTemplate(
+            id = UUID.randomUUID().toString(),
+            name = name,
+            intervalMs = current.intervalMs,
+            tapDurationMs = current.tapDurationMs,
+            targetCount = count,
+            source = current,
+            pointsOverride = points,
+            preserveCustomDelays = true,
+            startWithOnlyFirst = startWithOnlyFirst
+        )
         saveCustomPresets(listOf(created) + existing)
         saveWorking(created)
         return created
@@ -263,6 +294,7 @@ class Prefs(context: Context) {
             .put("targetCount", profile.targetCount)
             .put("stopMode", profile.stopCondition.mode.name)
             .put("stopLimit", profile.stopCondition.limit)
+            .put("startWithOnlyFirst", profile.startWithOnlyFirst)
         val pts = JSONArray()
         profile.points.forEach { pt ->
             val ptObj = JSONObject().put("x", pt.x).put("y", pt.y)
@@ -294,6 +326,7 @@ class Prefs(context: Context) {
             StopMode.valueOf(obj.optString("stopMode", StopMode.MANUAL.name))
         }.getOrDefault(StopMode.MANUAL)
         val stopLimit = obj.optLong("stopLimit", 0L).coerceAtLeast(0L)
+        val startWithOnlyFirst = obj.optBoolean("startWithOnlyFirst", false)
         val ptsArray = obj.optJSONArray("points")
         val pts = mutableListOf<ClickPoint>()
         if (ptsArray != null) {
@@ -314,7 +347,8 @@ class Prefs(context: Context) {
             targetCount = targetCount,
             points = pts,
             stopCondition = StopCondition(stopMode, stopLimit),
-            tapDurationMs = tapDurationMs
+            tapDurationMs = tapDurationMs,
+            startWithOnlyFirst = startWithOnlyFirst
         )
     }
 
